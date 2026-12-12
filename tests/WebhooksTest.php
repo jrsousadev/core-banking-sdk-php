@@ -16,8 +16,12 @@ use PHPUnit\Framework\Attributes\DataProvider;
  */
 final class WebhooksTest extends \PHPUnit\Framework\TestCase
 {
-    /** Vetor compartilhado entre os SDKs (Node, Python e PHP). */
-    private const SHARED_VECTOR = __DIR__ . '/../../test-vectors/webhook.json';
+    /**
+     * Vetor compartilhado entre os SDKs (Node, Python e PHP). Cópia de
+     * test-vectors/webhook.json do monorepo, para o pacote PHP testar sozinho;
+     * a CI do monorepo confere que as cópias são idênticas.
+     */
+    private const SHARED_VECTOR = __DIR__ . '/fixtures/webhook-vector.json';
 
     /** Vetores extras de casos de borda (gerados por fixtures/generate-canonical-vectors.js). */
     private const CANONICAL_VECTORS = __DIR__ . '/fixtures/canonical-vectors.json';
@@ -29,8 +33,7 @@ final class WebhooksTest extends \PHPUnit\Framework\TestCase
     {
         if (!is_file(self::SHARED_VECTOR)) {
             self::markTestSkipped(
-                'Vetor compartilhado não encontrado em test-vectors/webhook.json '
-                . '(normal quando o pacote PHP está fora do monorepo dos SDKs).',
+                'Vetor compartilhado não encontrado em tests/fixtures/webhook-vector.json.',
             );
         }
 
