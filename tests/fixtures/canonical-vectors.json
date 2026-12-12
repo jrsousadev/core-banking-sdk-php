@@ -1,0 +1,42 @@
+{
+  "description": "Vetores de canonicaliza\u00e7\u00e3o gerados com node a partir do algoritmo de signature.service.ts. N\u00c3O edite \u00e0 m\u00e3o: rode generate-canonical-vectors.js.",
+  "secret": "whsec_canonical_vectors_01",
+  "cases": [
+    {
+      "name": "objetos e arrays vazios continuam distintos",
+      "rawBody": "{\"b\":1,\"a\":{},\"c\":[],\"d\":[{},[]],\"e\":{\"y\":[],\"x\":{}}}",
+      "canonical": "{\"a\":{},\"b\":1,\"c\":[],\"d\":[{},[]],\"e\":{\"x\":{},\"y\":[]}}",
+      "signature": "ed09ebab2a20fd8b397960c77b115ffbdef705b10f6ee79aba1b2986a7b8d08e"
+    },
+    {
+      "name": "chaves num\u00e9ricas seguem a ordem de propriedades do JS",
+      "rawBody": "{\"b\":1,\"10\":2,\"9\":3,\"a\":4,\"01\":5,\"4294967294\":6,\"4294967295\":7,\"-1\":8,\"0\":9}",
+      "canonical": "{\"0\":9,\"9\":3,\"10\":2,\"4294967294\":6,\"-1\":8,\"01\":5,\"4294967295\":7,\"a\":4,\"b\":1}",
+      "signature": "73210e4ee508012ec69d1bc8c604b5cd654ed46bde5d55f1ce2421369664a733"
+    },
+    {
+      "name": "n\u00fameros escritos como o JS escreve",
+      "rawBody": "{\"a\":1.0,\"b\":1e21,\"c\":1e-7,\"d\":0.000001,\"e\":-0,\"f\":-0.0,\"g\":1.5e300,\"h\":123456789012345678901,\"i\":5e-324,\"j\":9007199254740993,\"k\":0.1,\"l\":-2.5,\"m\":100,\"n\":1E2,\"o\":12345678901234567890,\"p\":1e400,\"q\":0.30000000000000004,\"r\":-1.5e-10,\"s\":123.456,\"t\":1e20,\"u\":2.5e-7}",
+      "canonical": "{\"a\":1,\"b\":1e+21,\"c\":1e-7,\"d\":0.000001,\"e\":0,\"f\":0,\"g\":1.5e+300,\"h\":123456789012345680000,\"i\":5e-324,\"j\":9007199254740992,\"k\":0.1,\"l\":-2.5,\"m\":100,\"n\":100,\"o\":12345678901234567000,\"p\":null,\"q\":0.30000000000000004,\"r\":-1.5e-10,\"s\":123.456,\"t\":100000000000000000000,\"u\":2.5e-7}",
+      "signature": "943d5012eb5f58957960b4262e1b9e4dccb26e2af461c37a5c14ec9765d2d544"
+    },
+    {
+      "name": "escapes de string, unicode e ordem UTF-16 das chaves",
+      "rawBody": "{\"s\":\"a\\u2028b\\u2029c\\td\\u0001e\\u007ff\\\"g\\\\h/i\\ud83d\\ude00\\u00e9\\b\\f\\n\\r\\u001f\",\"\\u00e9\":1,\"e\":2,\"z\\ud83d\\ude00\":1,\"z\\uffff\":2,\"Z\":3,\"_\":4,\"\":5}",
+      "canonical": "{\"\":5,\"Z\":3,\"_\":4,\"e\":2,\"s\":\"a\u2028b\u2029c\\td\\u0001e\u007ff\\\"g\\\\h/i\ud83d\ude00\u00e9\\b\\f\\n\\r\\u001f\",\"z\ud83d\ude00\":1,\"z\uffff\":2,\"\u00e9\":1}",
+      "signature": "ef49fc4dc3410f02713f329619dcf2fd4c626cd802e6626745ac506fae98f43a"
+    },
+    {
+      "name": "__proto__ \u00e9 descartado pela atribui\u00e7\u00e3o do sortObjectKeys",
+      "rawBody": "{\"a\":1,\"__proto__\":{\"x\":1},\"n\":{\"__proto__\":2,\"k\":3}}",
+      "canonical": "{\"a\":1,\"n\":{\"k\":3}}",
+      "signature": "9bddd39807d84905d13eb266e46885c2a25773399557f0a076ab0a95f7c6be5e"
+    },
+    {
+      "name": "signature s\u00f3 sai do topo",
+      "rawBody": "{\"signature\":\"abc\",\"event\":\"cashin.paid\",\"data\":{\"signature\":\"fica\",\"amount\":100}}",
+      "canonical": "{\"data\":{\"amount\":100,\"signature\":\"fica\"},\"event\":\"cashin.paid\"}",
+      "signature": "73ac95377e3478e39a60f49d09aca4d20fcf86c1b4db5babe7191c0c1dda42a5"
+    }
+  ]
+}
