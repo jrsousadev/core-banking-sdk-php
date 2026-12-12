@@ -298,7 +298,7 @@ Observações:
   `page` começa em 0. Booleanos vão para a query como `true`/`false`.
 - `transactions->refund()` pode estar **desativado** na plataforma: nesse caso a
   API responde `403` e o SDK lança `ApiError`. Solicite o estorno pelo suporte.
-- `invoices->markRefunded()` também pode estar desativado (a API responde erro).
+- `invoices->markRefunded()` está **desativado** (a API responde `410`) e marcado como obsoleto: o status `REFUNDED` da fatura muda sozinho quando o estorno é concluído.
 
 ### Rotas sem método próprio
 

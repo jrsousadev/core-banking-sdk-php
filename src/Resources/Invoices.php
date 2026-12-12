@@ -71,11 +71,12 @@ final class Invoices extends AbstractResource
     }
 
     /**
-     * Marca uma fatura PAID como REFUNDED (só o registro; não executa o Pix).
      * POST /v2/invoices/:id/mark-refunded
      *
-     * ATENÇÃO: a operação pode estar desativada na plataforma — nesse caso a
-     * API responde erro (ex.: 410) e este método lança ApiError.
+     * @deprecated Desativado na plataforma: a API responde 410 e este método
+     * lança ApiError. O status REFUNDED da fatura é aplicado sozinho quando o
+     * estorno é concluído; para estornar, fale com o suporte. Mantido só por
+     * compatibilidade.
      *
      * @param array{refundedAmount: int} $params centavos
      *
